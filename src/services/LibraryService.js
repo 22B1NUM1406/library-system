@@ -62,8 +62,19 @@ export class LibraryService {
       dueAt: new Date(now.getTime() + user.loanDays * DAY_MS),
     });
     this.repo.saveLoan(loan);
-    this.notifier.send(user.email, `"${book.title}" номыг ${loan.dueAt.toISOString().slice(0, 10)}-нд буцаана уу`);
+    // DEF-04 засвар: мэдэгдэл илгээж чадаагүй нь зээлийг бүтэлгүйтүүлэх ёсгүй (NFR-05)
+    this.safeNotify(user.email, `"${book.title}" номыг ${loan.dueAt.toISOString().slice(0, 10)}-нд буцаана уу`);
     return loan;
+  }
+
+  safeNotify(to, text) {
+    try {
+      this.notifier.send(to, text);
+      return true;
+    } catch (err) {
+      console.warn(`Мэдэгдэл илгээж чадсангүй (${to}): ${err.message}`);
+      return false;
+    }
   }
 
   getOwnLoan(userId, loanId) {
@@ -106,7 +117,7 @@ export class LibraryService {
       if (loan.daysLate(now) > 0) {
         loan.transition('markOverdue');
         const user = this.repo.findUserById(loan.userId);
-        this.notifier.send(user.email, 'Таны зээлсэн номын хугацаа хэтэрлээ');
+        this.safeNotify(user.email, 'Таны зээлсэн номын хугацаа хэтэрлээ');
         count += 1;
       }
     }

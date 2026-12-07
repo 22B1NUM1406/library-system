@@ -44,7 +44,10 @@ export function createApp({
 
   // FR-01 бүртгүүлэх (олон нийт зөвхөн member/student болж бүртгүүлнэ)
   app.post('/api/auth/register', async (req, res) => {
-    const user = await auth.register(req.body);
+    // DEF-02 засвар: role-ийг клиентээс авахгүй. Зөвхөн member эсвэл student (оюутны имэйл) болно.
+    const { name, email, password } = req.body ?? {};
+    const role = typeof email === 'string' && /@num\.edu\.mn$/i.test(email.trim()) ? 'student' : 'member';
+    const user = await auth.register({ name, email, password, role });
     res.status(201).json(user);
   });
 

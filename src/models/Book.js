@@ -19,7 +19,9 @@ export class Book {
   }
 
   checkIn() {
-    this.availableCopies += 1;
+    // DEF-05 засвар (2 дахь): боломжит хувь нийт хувиас хэтрэхгүй.
+    // 1 дэх засвар алдаа шиддэг байсан тул retest-д унаж, returnBook-ийн төлөвийг эвдэх эрсдэлтэй байв.
+    this.availableCopies = Math.min(this.availableCopies + 1, this.totalCopies);
   }
 
   toJSON() {
