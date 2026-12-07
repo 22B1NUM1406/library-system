@@ -1,0 +1,14 @@
+LOAD
+GET /api/books?q=программ    conn=  50 rps=  1953 p50=26ms p97.5=38ms p99=43ms max=424ms non2xx=0 err=0 timeout=0
+GET /api/loans/me (JWT)      conn=  50 rps=  4364 p50=11ms p97.5=20ms p99=24ms max=148ms non2xx=0 err=0 timeout=0
+
+STRESS
+GET /api/books?q=программ    conn=  10 rps=  2266 p50=3ms p97.5=7ms p99=8ms max=18ms non2xx=0 err=0 timeout=0
+GET /api/books?q=программ    conn=  50 rps=  2312 p50=18ms p97.5=36ms p99=39ms max=290ms non2xx=0 err=0 timeout=0
+GET /api/books?q=программ    conn= 100 rps=  2048 p50=42ms p97.5=73ms p99=76ms max=991ms non2xx=0 err=0 timeout=0
+GET /api/books?q=программ    conn= 250 rps=  1939 p50=105ms p97.5=192ms p99=293ms max=5071ms non2xx=0 err=5 timeout=5
+GET /api/books?q=программ    conn= 500 rps=  2064 p50=102ms p97.5=163ms p99=202ms max=5093ms non2xx=0 err=335 timeout=335
+GET /api/books?q=программ    conn=1000 rps=  1900 p50=96ms p97.5=173ms p99=686ms max=5032ms non2xx=0 err=1291 timeout=1291
+
+LOGIN
+POST /api/auth/login         conn=  20 rps=    11 p50=1773ms p97.5=9571ms p99=10751ms max=10751ms non2xx=0 err=1 timeout=1

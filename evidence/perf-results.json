@@ -1,0 +1,134 @@
+{
+  "load": [
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 50,
+      "requests": 39049,
+      "rps": 1953,
+      "p50": 26,
+      "p90": 31,
+      "p97_5": 38,
+      "p99": 43,
+      "max": 424,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "name": "GET /api/loans/me (JWT)",
+      "connections": 50,
+      "requests": 87270,
+      "rps": 4364,
+      "p50": 11,
+      "p90": 15,
+      "p97_5": 20,
+      "p99": 24,
+      "max": 148,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    }
+  ],
+  "stress": [
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 10,
+      "requests": 22658,
+      "rps": 2266,
+      "p50": 3,
+      "p90": 6,
+      "p97_5": 7,
+      "p99": 8,
+      "max": 18,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 50,
+      "requests": 23112,
+      "rps": 2312,
+      "p50": 18,
+      "p90": 30,
+      "p97_5": 36,
+      "p99": 39,
+      "max": 290,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 100,
+      "requests": 20479,
+      "rps": 2048,
+      "p50": 42,
+      "p90": 64,
+      "p97_5": 73,
+      "p99": 76,
+      "max": 991,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 250,
+      "requests": 19389,
+      "rps": 1939,
+      "p50": 105,
+      "p90": 153,
+      "p97_5": 192,
+      "p99": 293,
+      "max": 5071,
+      "non2xx": 0,
+      "errors": 5,
+      "timeouts": 5
+    },
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 500,
+      "requests": 20633,
+      "rps": 2064,
+      "p50": 102,
+      "p90": 140,
+      "p97_5": 163,
+      "p99": 202,
+      "max": 5093,
+      "non2xx": 0,
+      "errors": 335,
+      "timeouts": 335
+    },
+    {
+      "name": "GET /api/books?q=программ",
+      "connections": 1000,
+      "requests": 18996,
+      "rps": 1900,
+      "p50": 96,
+      "p90": 159,
+      "p97_5": 173,
+      "p99": 686,
+      "max": 5032,
+      "non2xx": 0,
+      "errors": 1291,
+      "timeouts": 1291
+    }
+  ],
+  "login": [
+    {
+      "name": "POST /api/auth/login",
+      "connections": 20,
+      "requests": 91,
+      "rps": 11,
+      "p50": 1773,
+      "p90": 3876,
+      "p97_5": 9571,
+      "p99": 10751,
+      "max": 10751,
+      "non2xx": 0,
+      "errors": 1,
+      "timeouts": 1
+    }
+  ]
+}
