@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test --test-concurrency=1 test/",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "start": "node src/server.js",
-    "coverage": "c8 --reporter=text --reporter=html --reporter=json-summary node --test --test-concurrency=1 test/"
+    "coverage": "c8 --reporter=text --reporter=html --reporter=json-summary node --test --test-concurrency=1 \"test/**/*.test.js\""
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Equivalence Partitioning — нууц үг (FR-01, NFR-03)" time="0.003565" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-EP-01 EC1 хүчинтэй: 8–64, үсэг+тоо" time="0.000826" classname="test"/>
+		<testcase name="TC-EP-02 EC2 хүчингүй: 8-аас богино" time="0.001082" classname="test"/>
+		<testcase name="TC-EP-03 EC3 хүчингүй: 64-өөс урт" time="0.000134" classname="test"/>
+		<testcase name="TC-EP-04 EC4 хүчингүй: тоогүй" time="0.000187" classname="test"/>
+		<testcase name="TC-EP-05 EC5 хүчингүй: үсэггүй" time="0.000105" classname="test"/>
+		<testcase name="TC-EP-06 EC6 хүчингүй: тэмдэгт мөр биш" time="0.000101" classname="test"/>
+	</testsuite>
+	<testsuite name="Equivalence Partitioning — ISBN (FR-04)" time="0.002377" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-EP-07 EC1 хүчинтэй: ISBN-10" time="0.000421" classname="test"/>
+		<testcase name="TC-EP-08 EC2 хүчинтэй: ISBN-13 зураастай" time="0.000346" classname="test"/>
+		<testcase name="TC-EP-09 EC3 хүчингүй: 11 оронтой" time="0.000208" classname="test"/>
+		<testcase name="TC-EP-10 EC4 хүчингүй: үсэг агуулсан" time="0.000201" classname="test"/>
+	</testsuite>
+	<testsuite name="Boundary Value Analysis — нууц үгийн урт [8, 64]" time="0.000608" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-BVA-01 урт 7 (min-1) → татгалзана" time="0.000144" classname="test"/>
+		<testcase name="TC-BVA-02 урт 8 (min) → зөвшөөрнө" time="0.000057" classname="test"/>
+		<testcase name="TC-BVA-03 урт 9 (min+1) → зөвшөөрнө" time="0.000048" classname="test"/>
+		<testcase name="TC-BVA-04 урт 63 (max-1) → зөвшөөрнө" time="0.000046" classname="test"/>
+		<testcase name="TC-BVA-05 урт 64 (max) → зөвшөөрнө" time="0.000041" classname="test"/>
+		<testcase name="TC-BVA-06 урт 65 (max+1) → татгалзана" time="0.000156" classname="test"/>
+	</testsuite>
+	<testsuite name="Boundary Value Analysis — номын хувийн тоо [1, 100]" time="0.000486" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-BVA-07 0 → татгалзана" time="0.000176" classname="test"/>
+		<testcase name="TC-BVA-08 1 → зөвшөөрнө" time="0.000059" classname="test"/>
+		<testcase name="TC-BVA-09 100 → зөвшөөрнө" time="0.000106" classname="test"/>
+		<testcase name="TC-BVA-10 101 → татгалзана" time="0.000068" classname="test"/>
+	</testsuite>
+	<testsuite name="Boundary Value Analysis — зээлийн дээд тоо (энгийн уншигч: 3)" time="0.001961" disabled="0" errors="0" tests="3" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-BVA-11 идэвхтэй зээл 2 (max-1) → зөвшөөрнө" time="0.000137" classname="test"/>
+		<testcase name="TC-BVA-12 идэвхтэй зээл 3 (max) → 4 дэх номыг татгалзана" time="0.001543" classname="test" failure="Expected values to be strictly deep-equal:+ actual - expected  {+   allowed: true,+   reason: null-   allowed: false,-   reason: 'LOAN_LIMIT'  }">
+			<failure type="testCodeFailure" message="Expected values to be strictly deep-equal:+ actual - expected  {+   allowed: true,+   reason: null-   allowed: false,-   reason: 'LOAN_LIMIT'  }">
+Error [ERR_TEST_FAILURE]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   allowed: true,
++   reason: null
+-   allowed: false,
+-   reason: 'LOAN_LIMIT'
+  }
+
+    at async Promise.all (index 0) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   allowed: true,
+  +   reason: null
+  -   allowed: false,
+  -   reason: 'LOAN_LIMIT'
+    }
+  
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/blackbox/blackbox.test.js:56:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { allowed: true, reason: null },
+    expected: { allowed: false, reason: 'LOAN_LIMIT' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="TC-BVA-13 идэвхтэй зээл 4 (max+1) → татгалзана" time="0.000084" classname="test"/>
+	</testsuite>
+	<testsuite name="Boundary Value Analysis — төлөгдөөгүй торгууль (5000₮-өөс их бол хориглоно)" time="0.000241" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-BVA-14 4999₮ → зөвшөөрнө" time="0.000086" classname="test"/>
+		<testcase name="TC-BVA-15 5000₮ → зөвшөөрнө" time="0.000040" classname="test"/>
+		<testcase name="TC-BVA-16 5001₮ → татгалзана" time="0.000040" classname="test"/>
+	</testsuite>
+	<testsuite name="Decision Table — canBorrow (FR-06)" time="0.001027" disabled="0" errors="0" tests="7" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-DT-01 R1 хаалттай бүртгэл → ACCOUNT_BLOCKED" time="0.000129" classname="test"/>
+		<testcase name="TC-DT-02 R2 лавлах ном → NOT_LOANABLE" time="0.000130" classname="test"/>
+		<testcase name="TC-DT-03 R3 хувь дууссан → NO_COPY" time="0.000067" classname="test"/>
+		<testcase name="TC-DT-04 R4 лимитэд хүрсэн → LOAN_LIMIT" time="0.000377" classname="test" failure="Expected values to be strictly equal:+ actual - expected+ null- 'LOAN_LIMIT'">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:+ actual - expected+ null- 'LOAN_LIMIT'">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- 'LOAN_LIMIT'
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'LOAN_LIMIT'
+  
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/blackbox/blackbox.test.js:90:64)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'LOAN_LIMIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="TC-DT-05 R5 торгууль их → UNPAID_FINES" time="0.000072" classname="test"/>
+		<testcase name="TC-DT-06 R6 бүх нөхцөл хангасан → зөвшөөрнө" time="0.000048" classname="test"/>
+		<testcase name="TC-DT-07 оюутан (max 4): 3 зээлтэй үед зөвшөөрнө" time="0.000088" classname="test"/>
+	</testsuite>
+	<testsuite name="State Transition — зээлийн төлөв (FR-07, FR-08, FR-11)" time="0.002322" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-ST-01 ACTIVE --renew--> ACTIVE, хугацаа 14 хоног нэмэгдэнэ" time="0.001332" classname="test"/>
+		<testcase name="TC-ST-02 ACTIVE --markOverdue--> OVERDUE" time="0.000196" classname="test"/>
+		<testcase name="TC-ST-03 ACTIVE --return--> RETURNED" time="0.000068" classname="test"/>
+		<testcase name="TC-ST-04 OVERDUE --return--> RETURNED" time="0.000045" classname="test"/>
+		<testcase name="TC-ST-05 OVERDUE --markLost--> LOST" time="0.000040" classname="test"/>
+		<testcase name="TC-ST-06 OVERDUE --renew--> хориглоно" time="0.000065" classname="test"/>
+		<testcase name="TC-ST-07 RETURNED --return--> хориглоно (давхар буцаалт)" time="0.000051" classname="test"/>
+		<testcase name="TC-ST-08 LOST --return--> хориглоно" time="0.000229" classname="test"/>
+		<testcase name="TC-ST-09 ACTIVE(renewCount=1) --renew--> хориглоно" time="0.000057" classname="test"/>
+		<testcase name="TC-ST-10 RETURNED --markOverdue--> хориглоно" time="0.000057" classname="test"/>
+	</testsuite>
+	<testsuite name="LibraryService + stub repository" time="0.004313" disabled="0" errors="0" tests="5" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-CT-01 borrow: зээл үүсгэж, repo.saveLoan-ийг 1 удаа дуудна" time="0.001550" classname="test"/>
+		<testcase name="TC-CT-02 borrow: буцаах хугацаа = одоо + 14 хоног" time="0.000273" classname="test"/>
+		<testcase name="TC-CT-03 borrow: уншигчид имэйл мэдэгдэл 1 удаа илгээнэ (mock)" time="0.000389" classname="test"/>
+		<testcase name="TC-CT-04 borrow: татгалзсан үед мэдэгдэл илгээхгүй, хувь хасагдахгүй" time="0.000729" classname="test"/>
+		<testcase name="TC-CT-05 borrow: notifier алдаа шидвэл (stub) зээл бүртгэгдсэн хэвээр, хэрэглэгчид 201" time="0.000497" classname="test" failure="SMTP down">
+			<failure type="testCodeFailure" message="SMTP down">
+[Error [ERR_TEST_FAILURE]: SMTP down] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: SMTP down
+      at Object.&lt;anonymous> (file:///home/claude/library-system/test/component/libraryService.test.js:64:43)
+      at Object.apply (node:internal/test_runner/mock/mock:765:20)
+      at LibraryService.borrow (file:///home/claude/library-system/src/services/LibraryService.js:65:19)
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/component/libraryService.test.js:66:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="LibraryService + жинхэнэ MemoryRepository + fake clock" time="0.003488" disabled="0" errors="0" tests="7" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-CT-06 returnBook: 10 хоног хоцорсон оюутан → 10×500 = 5000₮ (хөнгөлөлтгүй)" time="0.000661" classname="test"/>
+		<testcase name="TC-CT-07 markOverdueLoans: зөвхөн хугацаа хэтэрснийг тэмдэглэж мэдэгдэл илгээнэ" time="0.001247" classname="test"/>
+		<testcase name="TC-CT-08 deleteBook: зээлэгдсэн номыг устгахгүй" time="0.000323" classname="test"/>
+		<testcase name="TC-CT-09 renew: өөр хүний зээлийг сунгахгүй (403)" time="0.000301" classname="test"/>
+		<testcase name="TC-CT-10 addBook: давхар ISBN → 409" time="0.000168" classname="test"/>
+		<testcase name="TC-CT-11 payFine: төлсний дараа unpaidFines 0 болно" time="0.000244" classname="test"/>
+		<testcase name="TC-CT-12 Loan нь Loan классын instance (repo-д хадгалагдсан)" time="0.000199" classname="test"/>
+	</testsuite>
+	<testsuite name="FR-01 Бүртгүүлэх" time="0.285736" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-01 хүчинтэй өгөгдөл → 201, role=member" time="0.151677" classname="test"/>
+		<testcase name="TC-FN-02 бүртгэлтэй имэйл → 409" time="0.132720" classname="test"/>
+	</testsuite>
+	<testsuite name="FR-02 Нэвтрэх" time="0.568121" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-03 зөв мэдээлэл → 200, токен буцаана" time="0.297174" classname="test"/>
+		<testcase name="TC-FN-04 хаагдсан бүртгэл → 403" time="0.270542" classname="test"/>
+	</testsuite>
+	<testsuite name="FR-03 Ном хайх" time="0.206390" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-05 гарчиг, зохиогч, ISBN-ээр хайна (том жижиг үсэг ялгахгүй)" time="0.206204" classname="test"/>
+	</testsuite>
+	<testsuite name="FR-04 Ном нэмэх" time="0.178561" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-06 номын санч хүчинтэй ном нэмнэ → 201" time="0.178264" classname="test"/>
+	</testsuite>
+	<testsuite name="FR-08 Сунгах" time="0.356457" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-07 сунгахад буцаах огноо 14 хоногоор хойшилно" time="0.356110" classname="test"/>
+	</testsuite>
+	<testsuite name="Лавлах ном" time="0.358417" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-08 лавлах номыг зээлэх → 409 NOT_LOANABLE" time="0.358247" classname="test"/>
+	</testsuite>
+	<testsuite name="Health" time="0.006543" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-FN-09 /api/health → 200 ok" time="0.006272" classname="test"/>
+	</testsuite>
+	<testsuite name="Authentication (нэвтрэлт)" time="1.952398" disabled="0" errors="0" tests="7" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-SEC-01 буруу нууц үг → 401, ямар талбар буруу болохыг задлахгүй" time="0.307822" classname="test"/>
+		<testcase name="TC-SEC-02 токенгүй хамгаалагдсан endpoint → 401" time="0.183452" classname="test"/>
+		<testcase name="TC-SEC-03 гарын үсгийг хуурамчаар хийсэн JWT → 401" time="0.177728" classname="test"/>
+		<testcase name="TC-SEC-04 хугацаа дууссан JWT → 401" time="0.177876" classname="test"/>
+		<testcase name="TC-SEC-05 alg:none токен → 401" time="0.193413" classname="test"/>
+		<testcase name="TC-SEC-06 нууц үгийг bcrypt hash-аар хадгална, API хариунд hash гарахгүй" time="0.184964" classname="test"/>
+		<testcase name="TC-SEC-07 нэг бүртгэл рүү олон удаа буруу оролдоход түгжинэ (brute-force, 5 удаа)" time="0.725237" classname="test" failure="Expected values to be strictly equal:200 !== 429">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:200 !== 429">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+200 !== 429
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 429
+  
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/security/security.test.js:45:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="Authorization (эрх)" time="2.140824" disabled="0" errors="0" tests="5" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-SEC-08 уншигч ном нэмэх → 403" time="0.360196" classname="test"/>
+		<testcase name="TC-SEC-09 уншигч ном буцаалтыг өөрөө бүртгэх → 403" time="0.362778" classname="test"/>
+		<testcase name="TC-SEC-10 уншигч өөрийн торгуулийг &amp;quot;төлсөн&amp;quot; болгох → 403" time="0.366163" classname="test"/>
+		<testcase name="TC-SEC-11 бүртгүүлэхдээ role=librarian гэж явуулж эрх авах боломжгүй (mass assignment)" time="0.488394" classname="test" failure="Expected &amp;quot;actual&amp;quot; to be strictly unequal to:'librarian'">
+			<failure type="testCodeFailure" message="Expected &amp;quot;actual&amp;quot; to be strictly unequal to:'librarian'">
+[Error [ERR_TEST_FAILURE]: Expected "actual" to be strictly unequal to:
+
+'librarian'] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'librarian'
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/security/security.test.js:71:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'librarian',
+    expected: 'librarian',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="TC-SEC-12 өөр хүний зээлийг сунгах (IDOR) → 403" time="0.562710" classname="test"/>
+	</testsuite>
+	<testsuite name="Input Validation (оролт шалгах)" time="1.231610" disabled="0" errors="0" tests="7" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-SEC-13 буруу JSON → 400 (stack trace задлахгүй)" time="0.180319" classname="test"/>
+		<testcase name="TC-SEC-14 10KB-аас том хүсэлт → 413" time="0.175313" classname="test"/>
+		<testcase name="TC-SEC-15 ID-д SQL injection маягийн утга → 400" time="0.175214" classname="test"/>
+		<testcase name="TC-SEC-16 totalCopies-д тэмдэгт мөр → 400" time="0.175013" classname="test"/>
+		<testcase name="TC-SEC-17 email талбарт объект (NoSQL injection маяг) → 400/401, 500 биш" time="0.175009" classname="test"/>
+		<testcase name="TC-SEC-18 бүртгэлд имэйлийн буруу хэлбэр → 400" time="0.174934" classname="test"/>
+		<testcase name="TC-SEC-19 гарчигт &lt;script> оруулахад JSON-оор өөрчлөгдөөгүй хадгална (UI escape хийнэ)" time="0.175328" classname="test"/>
+	</testsuite>
+	<testsuite name="SD-1 Ном зээлэх — үндсэн, хувилбарт, алдааны урсгал" time="2.945398" disabled="0" errors="0" tests="6" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-SYS-01 Үндсэн урсгал: нэвтрэх → хайх → зээлэх → миний зээлд харагдана" time="0.590052" classname="test"/>
+		<testcase name="TC-SYS-02 Хувилбарт урсгал: зээлээд сунгах (1 удаа)" time="0.447769" classname="test"/>
+		<testcase name="TC-SYS-03 Алдааны урсгал: нэвтрээгүй зээлэх → 401" time="0.417059" classname="test"/>
+		<testcase name="TC-SYS-04 Алдааны урсгал: хувь дууссан ном → 409 NO_COPY" time="0.737230" classname="test"/>
+		<testcase name="TC-SYS-05 Алдааны урсгал: байхгүй ном → 404" time="0.379337" classname="test"/>
+		<testcase name="TC-SYS-06 Алдааны урсгал: 4 дэх ном (энгийн уншигч, max 3) → 409 LOAN_LIMIT" time="0.371741" classname="test" failure="Expected values to be strictly equal:201 !== 409">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:201 !== 409">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+201 !== 409
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/system/flows.test.js:77:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="SD-2 Ном буцаах — торгуультай/торгуульгүй" time="1.615038" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-SYS-07 Үндсэн урсгал: хугацаандаа буцаавал торгууль 0, хувь сэргэнэ" time="0.402207" classname="test"/>
+		<testcase name="TC-SYS-08 Хувилбарт урсгал: хугацаа хэтэрсэн → OVERDUE → буцаахад торгууль" time="0.404493" classname="test"/>
+		<testcase name="TC-SYS-09 Алдааны урсгал: давхар буцаалт → 409" time="0.401452" classname="test"/>
+		<testcase name="TC-SYS-10 Алдааны урсгал: торгуультай уншигч дахин зээлж чадахгүй" time="0.406234" classname="test"/>
+	</testsuite>
+	<testsuite name="Use Case testing — UC-04 Ном удирдах (номын санч)" time="0.191040" disabled="0" errors="0" tests="1" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-SYS-11 ном нэмэх → хайлтад гарна → устгах → алга болно" time="0.190900" classname="test"/>
+	</testsuite>
+	<testsuite name="Удамшил — User шатлал" time="0.003500" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-UT-01 User хийсвэр класс тул шууд үүсгэхэд алдаа өгнө" time="0.001194" classname="test"/>
+		<testcase name="TC-UT-02 StudentMember нь Member, User-ийн instance" time="0.000241" classname="test"/>
+		<testcase name="TC-UT-03 StudentMember.maxLoans = super.maxLoans + 1 (дахин тодорхойлолт)" time="0.000145" classname="test"/>
+		<testcase name="TC-UT-04 StudentMember эцгийн loanDays, role-ийг өвлөнө" time="0.000123" classname="test"/>
+		<testcase name="TC-UT-05 Librarian өөрийн утгуудыг дахин тодорхойлно" time="0.000126" classname="test"/>
+		<testcase name="TC-UT-06 isActive() суурь классаас өвлөгдөнө" time="0.000093" classname="test"/>
+		<testcase name="TC-UT-07 toJSON нууц үгийн hash-ийг гаргахгүй (NFR-01)" time="0.000117" classname="test"/>
+		<testcase name="TC-UT-08 createUser factory зөв дэд класс сонгоно" time="0.000243" classname="test"/>
+	</testsuite>
+	<testsuite name="Удамшил — Book / ReferenceBook" time="0.002200" disabled="0" errors="0" tests="4" failures="1" skipped="0" hostname="vm">
+		<testcase name="TC-UT-09 ReferenceBook зээлэгдэхгүй, Book зээлэгдэнэ (полиморфизм)" time="0.000865" classname="test"/>
+		<testcase name="TC-UT-10 ReferenceBook эцгийн checkOut/checkIn-ийг өвлөнө" time="0.000239" classname="test"/>
+		<testcase name="TC-UT-11 хувь дууссан үед checkOut алдаа өгнө" time="0.000106" classname="test"/>
+		<testcase name="TC-UT-12 checkIn нийт хувиас хэтрэхгүй" time="0.000767" classname="test" failure="Expected values to be strictly equal:2 !== 1">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:2 !== 1">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+2 !== 1
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.&lt;anonymous> (file:///home/claude/library-system/test/unit/models.test.js:73:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite name="Loan.daysLate" time="0.001145" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-UT-13 яг хугацаандаа буцаавал 0 хоног" time="0.000113" classname="test"/>
+		<testcase name="TC-UT-14 1 хоног хэтэрвэл 1" time="0.000051" classname="test"/>
+		<testcase name="TC-UT-15 эрт буцаавал сөрөг" time="0.000858" classname="test"/>
+	</testsuite>
+	<testsuite name="Statement Coverage (бүх мөр нэг удаа)" time="0.002401" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-WB-01 S1–S6: оюутан 7 хоног хоцорч гэмтээсэн → 1750+10000" time="0.000857" classname="test"/>
+		<testcase name="TC-WB-02 S5: дээд хязгаарт тулна (40 хоног, гэмтэлтэй)" time="0.000183" classname="test"/>
+	</testsuite>
+	<testsuite name="Branch Coverage (шийдвэр бүрийн True/False)" time="0.001076" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-WB-03 D1=F, D3=F, D4=F: хугацаандаа, гэмтэлгүй → 0" time="0.000321" classname="test"/>
+		<testcase name="TC-WB-04 D1=T, D2=F, D3=F, D4=F: энгийн уншигч 3 хоног → 1500" time="0.000135" classname="test"/>
+		<testcase name="TC-WB-05 D1=T, D2=T, D3=T, D4=F" time="0.000115" classname="test"/>
+		<testcase name="TC-WB-06 D4=T: 50 хоног → 20000" time="0.000161" classname="test"/>
+	</testsuite>
+	<testsuite name="Condition Coverage (C1, C2 тус бүр T/F)" time="0.001535" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-WB-07 C1=T, C2=T → хөнгөлөлттэй" time="0.000365" classname="test"/>
+		<testcase name="TC-WB-08 C1=T, C2=F → хөнгөлөлтгүй (8 хоног)" time="0.000196" classname="test"/>
+		<testcase name="TC-WB-09 C1=F, C2=T → хөнгөлөлтгүй" time="0.000217" classname="test"/>
+		<testcase name="TC-WB-10 C1=F, C2=F → хөнгөлөлтгүй" time="0.000268" classname="test"/>
+	</testsuite>
+	<testsuite name="Path Coverage (боломжит бүх зам)" time="0.001907" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="vm">
+		<testcase name="TC-WB-11 P1 D1F D3F D4F" time="0.000219" classname="test"/>
+		<testcase name="TC-WB-12 P2 D1F D3T D4F" time="0.000072" classname="test"/>
+		<testcase name="TC-WB-13 P3 D1T D2F D3F D4F" time="0.000075" classname="test"/>
+		<testcase name="TC-WB-14 P4 D1T D2F D3F D4T" time="0.000057" classname="test"/>
+		<testcase name="TC-WB-15 P5 D1T D2F D3T D4F" time="0.000054" classname="test"/>
+		<testcase name="TC-WB-16 P6 D1T D2F D3T D4T" time="0.000058" classname="test"/>
+		<testcase name="TC-WB-17 P7 D1T D2T D3F D4F" time="0.000119" classname="test"/>
+		<testcase name="TC-WB-18 P8 D1T D2T D3T D4F" time="0.000058" classname="test"/>
+	</testsuite>
+	<!-- tests 127 -->
+	<!-- suites 30 -->
+	<!-- pass 120 -->
+	<!-- fail 7 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 12892.702572 -->
+</testsuites>

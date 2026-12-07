@@ -1,0 +1,334 @@
+▶ Equivalence Partitioning — нууц үг (FR-01, NFR-03)
+  ✔ TC-EP-01 EC1 хүчинтэй: 8–64, үсэг+тоо (0.826461ms)
+  ✔ TC-EP-02 EC2 хүчингүй: 8-аас богино (1.081578ms)
+  ✔ TC-EP-03 EC3 хүчингүй: 64-өөс урт (0.134125ms)
+  ✔ TC-EP-04 EC4 хүчингүй: тоогүй (0.187301ms)
+  ✔ TC-EP-05 EC5 хүчингүй: үсэггүй (0.104981ms)
+  ✔ TC-EP-06 EC6 хүчингүй: тэмдэгт мөр биш (0.100892ms)
+✔ Equivalence Partitioning — нууц үг (FR-01, NFR-03) (3.565072ms)
+▶ Equivalence Partitioning — ISBN (FR-04)
+  ✔ TC-EP-07 EC1 хүчинтэй: ISBN-10 (0.421433ms)
+  ✔ TC-EP-08 EC2 хүчинтэй: ISBN-13 зураастай (0.345714ms)
+  ✔ TC-EP-09 EC3 хүчингүй: 11 оронтой (0.207795ms)
+  ✔ TC-EP-10 EC4 хүчингүй: үсэг агуулсан (0.201498ms)
+✔ Equivalence Partitioning — ISBN (FR-04) (2.376811ms)
+▶ Boundary Value Analysis — нууц үгийн урт [8, 64]
+  ✔ TC-BVA-01 урт 7 (min-1) → татгалзана (0.143908ms)
+  ✔ TC-BVA-02 урт 8 (min) → зөвшөөрнө (0.057238ms)
+  ✔ TC-BVA-03 урт 9 (min+1) → зөвшөөрнө (0.047923ms)
+  ✔ TC-BVA-04 урт 63 (max-1) → зөвшөөрнө (0.045673ms)
+  ✔ TC-BVA-05 урт 64 (max) → зөвшөөрнө (0.041431ms)
+  ✔ TC-BVA-06 урт 65 (max+1) → татгалзана (0.156171ms)
+✔ Boundary Value Analysis — нууц үгийн урт [8, 64] (0.60796ms)
+▶ Boundary Value Analysis — номын хувийн тоо [1, 100]
+  ✔ TC-BVA-07 0 → татгалзана (0.175876ms)
+  ✔ TC-BVA-08 1 → зөвшөөрнө (0.059018ms)
+  ✔ TC-BVA-09 100 → зөвшөөрнө (0.106042ms)
+  ✔ TC-BVA-10 101 → татгалзана (0.068384ms)
+✔ Boundary Value Analysis — номын хувийн тоо [1, 100] (0.48553ms)
+▶ Boundary Value Analysis — зээлийн дээд тоо (энгийн уншигч: 3)
+  ✔ TC-BVA-11 идэвхтэй зээл 2 (max-1) → зөвшөөрнө (0.137104ms)
+  ✖ TC-BVA-12 идэвхтэй зээл 3 (max) → 4 дэх номыг татгалзана (1.543393ms)
+  ✔ TC-BVA-13 идэвхтэй зээл 4 (max+1) → татгалзана (0.084041ms)
+✖ Boundary Value Analysis — зээлийн дээд тоо (энгийн уншигч: 3) (1.961268ms)
+▶ Boundary Value Analysis — төлөгдөөгүй торгууль (5000₮-өөс их бол хориглоно)
+  ✔ TC-BVA-14 4999₮ → зөвшөөрнө (0.085678ms)
+  ✔ TC-BVA-15 5000₮ → зөвшөөрнө (0.040358ms)
+  ✔ TC-BVA-16 5001₮ → татгалзана (0.040068ms)
+✔ Boundary Value Analysis — төлөгдөөгүй торгууль (5000₮-өөс их бол хориглоно) (0.240783ms)
+▶ Decision Table — canBorrow (FR-06)
+  ✔ TC-DT-01 R1 хаалттай бүртгэл → ACCOUNT_BLOCKED (0.128932ms)
+  ✔ TC-DT-02 R2 лавлах ном → NOT_LOANABLE (0.130307ms)
+  ✔ TC-DT-03 R3 хувь дууссан → NO_COPY (0.066909ms)
+  ✖ TC-DT-04 R4 лимитэд хүрсэн → LOAN_LIMIT (0.376728ms)
+  ✔ TC-DT-05 R5 торгууль их → UNPAID_FINES (0.07195ms)
+  ✔ TC-DT-06 R6 бүх нөхцөл хангасан → зөвшөөрнө (0.048473ms)
+  ✔ TC-DT-07 оюутан (max 4): 3 зээлтэй үед зөвшөөрнө (0.087884ms)
+✖ Decision Table — canBorrow (FR-06) (1.026903ms)
+▶ State Transition — зээлийн төлөв (FR-07, FR-08, FR-11)
+  ✔ TC-ST-01 ACTIVE --renew--> ACTIVE, хугацаа 14 хоног нэмэгдэнэ (1.331833ms)
+  ✔ TC-ST-02 ACTIVE --markOverdue--> OVERDUE (0.196028ms)
+  ✔ TC-ST-03 ACTIVE --return--> RETURNED (0.06769ms)
+  ✔ TC-ST-04 OVERDUE --return--> RETURNED (0.045376ms)
+  ✔ TC-ST-05 OVERDUE --markLost--> LOST (0.039846ms)
+  ✔ TC-ST-06 OVERDUE --renew--> хориглоно (0.064681ms)
+  ✔ TC-ST-07 RETURNED --return--> хориглоно (давхар буцаалт) (0.051039ms)
+  ✔ TC-ST-08 LOST --return--> хориглоно (0.228688ms)
+  ✔ TC-ST-09 ACTIVE(renewCount=1) --renew--> хориглоно (0.057285ms)
+  ✔ TC-ST-10 RETURNED --markOverdue--> хориглоно (0.056694ms)
+✔ State Transition — зээлийн төлөв (FR-07, FR-08, FR-11) (2.322083ms)
+▶ LibraryService + stub repository
+  ✔ TC-CT-01 borrow: зээл үүсгэж, repo.saveLoan-ийг 1 удаа дуудна (1.550148ms)
+  ✔ TC-CT-02 borrow: буцаах хугацаа = одоо + 14 хоног (0.2726ms)
+  ✔ TC-CT-03 borrow: уншигчид имэйл мэдэгдэл 1 удаа илгээнэ (mock) (0.388569ms)
+  ✔ TC-CT-04 borrow: татгалзсан үед мэдэгдэл илгээхгүй, хувь хасагдахгүй (0.729241ms)
+  ✖ TC-CT-05 borrow: notifier алдаа шидвэл (stub) зээл бүртгэгдсэн хэвээр, хэрэглэгчид 201 (0.497018ms)
+✖ LibraryService + stub repository (4.312666ms)
+▶ LibraryService + жинхэнэ MemoryRepository + fake clock
+  ✔ TC-CT-06 returnBook: 10 хоног хоцорсон оюутан → 10×500 = 5000₮ (хөнгөлөлтгүй) (0.660598ms)
+  ✔ TC-CT-07 markOverdueLoans: зөвхөн хугацаа хэтэрснийг тэмдэглэж мэдэгдэл илгээнэ (1.247166ms)
+  ✔ TC-CT-08 deleteBook: зээлэгдсэн номыг устгахгүй (0.32277ms)
+  ✔ TC-CT-09 renew: өөр хүний зээлийг сунгахгүй (403) (0.301471ms)
+  ✔ TC-CT-10 addBook: давхар ISBN → 409 (0.168269ms)
+  ✔ TC-CT-11 payFine: төлсний дараа unpaidFines 0 болно (0.243532ms)
+  ✔ TC-CT-12 Loan нь Loan классын instance (repo-д хадгалагдсан) (0.198709ms)
+✔ LibraryService + жинхэнэ MemoryRepository + fake clock (3.488293ms)
+▶ FR-01 Бүртгүүлэх
+  ✔ TC-FN-01 хүчинтэй өгөгдөл → 201, role=member (151.677156ms)
+  ✔ TC-FN-02 бүртгэлтэй имэйл → 409 (132.72025ms)
+✔ FR-01 Бүртгүүлэх (285.736247ms)
+▶ FR-02 Нэвтрэх
+  ✔ TC-FN-03 зөв мэдээлэл → 200, токен буцаана (297.173658ms)
+  ✔ TC-FN-04 хаагдсан бүртгэл → 403 (270.541515ms)
+✔ FR-02 Нэвтрэх (568.120874ms)
+▶ FR-03 Ном хайх
+  ✔ TC-FN-05 гарчиг, зохиогч, ISBN-ээр хайна (том жижиг үсэг ялгахгүй) (206.20418ms)
+✔ FR-03 Ном хайх (206.389574ms)
+▶ FR-04 Ном нэмэх
+  ✔ TC-FN-06 номын санч хүчинтэй ном нэмнэ → 201 (178.263625ms)
+✔ FR-04 Ном нэмэх (178.560565ms)
+▶ FR-08 Сунгах
+  ✔ TC-FN-07 сунгахад буцаах огноо 14 хоногоор хойшилно (356.110359ms)
+✔ FR-08 Сунгах (356.45664ms)
+▶ Лавлах ном
+  ✔ TC-FN-08 лавлах номыг зээлэх → 409 NOT_LOANABLE (358.247426ms)
+✔ Лавлах ном (358.417041ms)
+▶ Health
+  ✔ TC-FN-09 /api/health → 200 ok (6.272262ms)
+✔ Health (6.542913ms)
+▶ Authentication (нэвтрэлт)
+  ✔ TC-SEC-01 буруу нууц үг → 401, ямар талбар буруу болохыг задлахгүй (307.821671ms)
+  ✔ TC-SEC-02 токенгүй хамгаалагдсан endpoint → 401 (183.452132ms)
+  ✔ TC-SEC-03 гарын үсгийг хуурамчаар хийсэн JWT → 401 (177.727503ms)
+  ✔ TC-SEC-04 хугацаа дууссан JWT → 401 (177.876322ms)
+  ✔ TC-SEC-05 alg:none токен → 401 (193.413462ms)
+  ✔ TC-SEC-06 нууц үгийг bcrypt hash-аар хадгална, API хариунд hash гарахгүй (184.963759ms)
+  ✖ TC-SEC-07 нэг бүртгэл рүү олон удаа буруу оролдоход түгжинэ (brute-force, 5 удаа) (725.23665ms)
+✖ Authentication (нэвтрэлт) (1952.397723ms)
+▶ Authorization (эрх)
+  ✔ TC-SEC-08 уншигч ном нэмэх → 403 (360.196163ms)
+  ✔ TC-SEC-09 уншигч ном буцаалтыг өөрөө бүртгэх → 403 (362.777722ms)
+  ✔ TC-SEC-10 уншигч өөрийн торгуулийг "төлсөн" болгох → 403 (366.162705ms)
+  ✖ TC-SEC-11 бүртгүүлэхдээ role=librarian гэж явуулж эрх авах боломжгүй (mass assignment) (488.394161ms)
+  ✔ TC-SEC-12 өөр хүний зээлийг сунгах (IDOR) → 403 (562.710418ms)
+✖ Authorization (эрх) (2140.823606ms)
+▶ Input Validation (оролт шалгах)
+  ✔ TC-SEC-13 буруу JSON → 400 (stack trace задлахгүй) (180.318581ms)
+  ✔ TC-SEC-14 10KB-аас том хүсэлт → 413 (175.31293ms)
+  ✔ TC-SEC-15 ID-д SQL injection маягийн утга → 400 (175.214089ms)
+  ✔ TC-SEC-16 totalCopies-д тэмдэгт мөр → 400 (175.013214ms)
+  ✔ TC-SEC-17 email талбарт объект (NoSQL injection маяг) → 400/401, 500 биш (175.008975ms)
+  ✔ TC-SEC-18 бүртгэлд имэйлийн буруу хэлбэр → 400 (174.934439ms)
+  ✔ TC-SEC-19 гарчигт <script> оруулахад JSON-оор өөрчлөгдөөгүй хадгална (UI escape хийнэ) (175.328ms)
+✔ Input Validation (оролт шалгах) (1231.60963ms)
+▶ SD-1 Ном зээлэх — үндсэн, хувилбарт, алдааны урсгал
+  ✔ TC-SYS-01 Үндсэн урсгал: нэвтрэх → хайх → зээлэх → миний зээлд харагдана (590.052223ms)
+  ✔ TC-SYS-02 Хувилбарт урсгал: зээлээд сунгах (1 удаа) (447.769409ms)
+  ✔ TC-SYS-03 Алдааны урсгал: нэвтрээгүй зээлэх → 401 (417.058585ms)
+  ✔ TC-SYS-04 Алдааны урсгал: хувь дууссан ном → 409 NO_COPY (737.229509ms)
+  ✔ TC-SYS-05 Алдааны урсгал: байхгүй ном → 404 (379.337068ms)
+  ✖ TC-SYS-06 Алдааны урсгал: 4 дэх ном (энгийн уншигч, max 3) → 409 LOAN_LIMIT (371.740956ms)
+✖ SD-1 Ном зээлэх — үндсэн, хувилбарт, алдааны урсгал (2945.398369ms)
+▶ SD-2 Ном буцаах — торгуультай/торгуульгүй
+  ✔ TC-SYS-07 Үндсэн урсгал: хугацаандаа буцаавал торгууль 0, хувь сэргэнэ (402.207018ms)
+  ✔ TC-SYS-08 Хувилбарт урсгал: хугацаа хэтэрсэн → OVERDUE → буцаахад торгууль (404.492819ms)
+  ✔ TC-SYS-09 Алдааны урсгал: давхар буцаалт → 409 (401.452239ms)
+  ✔ TC-SYS-10 Алдааны урсгал: торгуультай уншигч дахин зээлж чадахгүй (406.233765ms)
+✔ SD-2 Ном буцаах — торгуультай/торгуульгүй (1615.038147ms)
+▶ Use Case testing — UC-04 Ном удирдах (номын санч)
+  ✔ TC-SYS-11 ном нэмэх → хайлтад гарна → устгах → алга болно (190.89983ms)
+✔ Use Case testing — UC-04 Ном удирдах (номын санч) (191.04044ms)
+▶ Удамшил — User шатлал
+  ✔ TC-UT-01 User хийсвэр класс тул шууд үүсгэхэд алдаа өгнө (1.194456ms)
+  ✔ TC-UT-02 StudentMember нь Member, User-ийн instance (0.2412ms)
+  ✔ TC-UT-03 StudentMember.maxLoans = super.maxLoans + 1 (дахин тодорхойлолт) (0.144694ms)
+  ✔ TC-UT-04 StudentMember эцгийн loanDays, role-ийг өвлөнө (0.122618ms)
+  ✔ TC-UT-05 Librarian өөрийн утгуудыг дахин тодорхойлно (0.125507ms)
+  ✔ TC-UT-06 isActive() суурь классаас өвлөгдөнө (0.092962ms)
+  ✔ TC-UT-07 toJSON нууц үгийн hash-ийг гаргахгүй (NFR-01) (0.117317ms)
+  ✔ TC-UT-08 createUser factory зөв дэд класс сонгоно (0.24272ms)
+✔ Удамшил — User шатлал (3.499654ms)
+▶ Удамшил — Book / ReferenceBook
+  ✔ TC-UT-09 ReferenceBook зээлэгдэхгүй, Book зээлэгдэнэ (полиморфизм) (0.864908ms)
+  ✔ TC-UT-10 ReferenceBook эцгийн checkOut/checkIn-ийг өвлөнө (0.23888ms)
+  ✔ TC-UT-11 хувь дууссан үед checkOut алдаа өгнө (0.105774ms)
+  ✖ TC-UT-12 checkIn нийт хувиас хэтрэхгүй (0.766624ms)
+✖ Удамшил — Book / ReferenceBook (2.200018ms)
+▶ Loan.daysLate
+  ✔ TC-UT-13 яг хугацаандаа буцаавал 0 хоног (0.112928ms)
+  ✔ TC-UT-14 1 хоног хэтэрвэл 1 (0.050783ms)
+  ✔ TC-UT-15 эрт буцаавал сөрөг (0.858071ms)
+✔ Loan.daysLate (1.145099ms)
+▶ Statement Coverage (бүх мөр нэг удаа)
+  ✔ TC-WB-01 S1–S6: оюутан 7 хоног хоцорч гэмтээсэн → 1750+10000 (0.856739ms)
+  ✔ TC-WB-02 S5: дээд хязгаарт тулна (40 хоног, гэмтэлтэй) (0.182913ms)
+✔ Statement Coverage (бүх мөр нэг удаа) (2.400859ms)
+▶ Branch Coverage (шийдвэр бүрийн True/False)
+  ✔ TC-WB-03 D1=F, D3=F, D4=F: хугацаандаа, гэмтэлгүй → 0 (0.320502ms)
+  ✔ TC-WB-04 D1=T, D2=F, D3=F, D4=F: энгийн уншигч 3 хоног → 1500 (0.135144ms)
+  ✔ TC-WB-05 D1=T, D2=T, D3=T, D4=F (0.115367ms)
+  ✔ TC-WB-06 D4=T: 50 хоног → 20000 (0.161098ms)
+✔ Branch Coverage (шийдвэр бүрийн True/False) (1.075987ms)
+▶ Condition Coverage (C1, C2 тус бүр T/F)
+  ✔ TC-WB-07 C1=T, C2=T → хөнгөлөлттэй (0.364676ms)
+  ✔ TC-WB-08 C1=T, C2=F → хөнгөлөлтгүй (8 хоног) (0.196254ms)
+  ✔ TC-WB-09 C1=F, C2=T → хөнгөлөлтгүй (0.216758ms)
+  ✔ TC-WB-10 C1=F, C2=F → хөнгөлөлтгүй (0.267937ms)
+✔ Condition Coverage (C1, C2 тус бүр T/F) (1.534731ms)
+▶ Path Coverage (боломжит бүх зам)
+  ✔ TC-WB-11 P1 D1F D3F D4F (0.218567ms)
+  ✔ TC-WB-12 P2 D1F D3T D4F (0.072175ms)
+  ✔ TC-WB-13 P3 D1T D2F D3F D4F (0.074587ms)
+  ✔ TC-WB-14 P4 D1T D2F D3F D4T (0.05738ms)
+  ✔ TC-WB-15 P5 D1T D2F D3T D4F (0.054295ms)
+  ✔ TC-WB-16 P6 D1T D2F D3T D4T (0.058488ms)
+  ✔ TC-WB-17 P7 D1T D2T D3F D4F (0.118834ms)
+  ✔ TC-WB-18 P8 D1T D2T D3T D4F (0.058193ms)
+✔ Path Coverage (боломжит бүх зам) (1.906911ms)
+ℹ tests 127
+ℹ suites 30
+ℹ pass 120
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12892.702572
+
+✖ failing tests:
+
+test at test/blackbox/blackbox.test.js:55:3
+✖ TC-BVA-12 идэвхтэй зээл 3 (max) → 4 дэх номыг татгалзана (1.543393ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   allowed: true,
+  +   reason: null
+  -   allowed: false,
+  -   reason: 'LOAN_LIMIT'
+    }
+  
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/blackbox/blackbox.test.js:56:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { allowed: true, reason: null },
+    expected: { allowed: false, reason: 'LOAN_LIMIT' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/blackbox/blackbox.test.js:90:3
+✖ TC-DT-04 R4 лимитэд хүрсэн → LOAN_LIMIT (0.376728ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'LOAN_LIMIT'
+  
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/blackbox/blackbox.test.js:90:64)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'LOAN_LIMIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/component/libraryService.test.js:63:3
+✖ TC-CT-05 borrow: notifier алдаа шидвэл (stub) зээл бүртгэгдсэн хэвээр, хэрэглэгчид 201 (0.497018ms)
+  Error: SMTP down
+      at Object.<anonymous> (file:///home/claude/library-system/test/component/libraryService.test.js:64:43)
+      at Object.apply (node:internal/test_runner/mock/mock:765:20)
+      at LibraryService.borrow (file:///home/claude/library-system/src/services/LibraryService.js:65:19)
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/component/libraryService.test.js:66:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/security/security.test.js:40:3
+✖ TC-SEC-07 нэг бүртгэл рүү олон удаа буруу оролдоход түгжинэ (brute-force, 5 удаа) (725.23665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 429
+  
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/security/security.test.js:45:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/security.test.js:68:3
+✖ TC-SEC-11 бүртгүүлэхдээ role=librarian гэж явуулж эрх авах боломжгүй (mass assignment) (488.394161ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'librarian'
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/security/security.test.js:71:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'librarian',
+    expected: 'librarian',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/system/flows.test.js:67:3
+✖ TC-SYS-06 Алдааны урсгал: 4 дэх ном (энгийн уншигч, max 3) → 409 LOAN_LIMIT (371.740956ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/system/flows.test.js:77:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/unit/models.test.js:70:3
+✖ TC-UT-12 checkIn нийт хувиас хэтрэхгүй (0.766624ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///home/claude/library-system/test/unit/models.test.js:73:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
