@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor L as Номын санч
+    participant API as Express API
+    participant AM as Auth/Role middleware
+    participant LS as LibraryService
+    participant LN as Loan (төлөвийн машин)
+    participant FC as FineCalculator
+    participant R as Repository
+    L->>API: POST /api/loans/:id/return {damaged}
+    API->>AM: authenticate + authorize('librarian')
+    alt Эрхгүй (уншигч)
+        AM-->>L: 403 FORBIDDEN
+    else Номын санч
+        AM->>LS: returnBook(loanId, damaged)
+        LS->>R: findLoanById(loanId)
+        alt Зээл олдсонгүй
+            LS-->>L: 404
+        else RETURNED / LOST төлөвтэй
+            LS-->>L: 409 INVALID_STATE
+        else ACTIVE / OVERDUE
+            LS->>LN: transition('return')
+            LS->>FC: calculateFine(daysLate, memberType, damaged)
+            FC-->>LS: торгууль (0 … 20 000₮)
+            LS->>R: book.checkIn()
+            LS-->>L: 200 Loan {status: RETURNED, fine}
+        end
+    end

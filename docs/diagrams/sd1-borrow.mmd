@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor U as Уншигч
+    participant UI as Веб UI
+    participant API as Express API
+    participant AM as Auth middleware
+    participant LS as LibraryService
+    participant LP as LoanPolicy
+    participant R as Repository
+    participant N as Notifier
+    U->>UI: "Зээлэх" товч дарах
+    UI->>API: POST /api/loans {bookId} + JWT
+    API->>AM: authenticate(token)
+    alt Токен хүчингүй / байхгүй
+        AM-->>UI: 401 UNAUTHORIZED
+    else Токен зөв
+        AM->>LS: borrow(userId, bookId)
+        LS->>R: findBookById(bookId)
+        alt Ном олдсонгүй
+            LS-->>UI: 404 NOT_FOUND
+        else Ном олдсон
+            LS->>LP: canBorrow(user, book, loans, fines)
+            alt Дүрэм зөрчсөн (BLOCKED / NOT_LOANABLE / NO_COPY / LOAN_LIMIT / UNPAID_FINES)
+                LP-->>UI: 409 + шалтгааны код
+            else Зөвшөөрсөн
+                LS->>R: book.checkOut(), saveLoan(loan)
+                LS->>N: safeNotify(email, буцаах огноо)
+                opt Мэдэгдэл бүтэлгүйтвэл
+                    N-->>LS: алдаа (бүртгээд үргэлжлүүлнэ)
+                end
+                LS-->>UI: 201 Loan {status: ACTIVE, dueAt}
+                UI-->>U: "Амжилттай зээллээ"
+            end
+        end
+    end

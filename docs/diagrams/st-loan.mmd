@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> ACTIVE: borrow
+    ACTIVE --> ACTIVE: renew (≤1 удаа)
+    ACTIVE --> OVERDUE: markOverdue (хугацаа хэтэрсэн)
+    ACTIVE --> RETURNED: return
+    OVERDUE --> RETURNED: return (+торгууль)
+    ACTIVE --> LOST: markLost
+    OVERDUE --> LOST: markLost
+    RETURNED --> [*]
+    LOST --> [*]

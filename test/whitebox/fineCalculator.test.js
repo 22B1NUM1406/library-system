@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { calculateFine } from '../../src/services/fineCalculator.js';
 
 describe('Statement Coverage (бүх мөр нэг удаа)', () => {
-  // Нэг тестээр S1..S6 бүгдийг дайрна: хоцорсон оюутан, гэмтээсэн, дээд хязгаар давна
-  test('TC-WB-01 S1–S6: оюутан 7 хоног хоцорч гэмтээсэн → 1750+10000', () => {
+  // Хоёр тестээр S1..S6 бүгдийг дайрна: WB-01 нь S5-аас бусдыг, WB-02 нь S5-ыг
+  test('TC-WB-01 S1–S4, S6: оюутан 7 хоног хоцорч гэмтээсэн → 1750+10000', () => {
     assert.equal(calculateFine(7, 'student', true), 11750);
   });
   test('TC-WB-02 S5: дээд хязгаарт тулна (40 хоног, гэмтэлтэй)', () => {
